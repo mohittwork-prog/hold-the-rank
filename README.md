@@ -4,7 +4,9 @@ A small 2D lane-defense web game in chibi medieval pixel art. Deploy whole squad
 
 ## Play
 
-Open `index.html` in a browser. There's nothing to install and no build step. It works with mouse or touch.
+Play online: https://mohittwork-prog.github.io/hold-the-rank/
+
+Or open `index.html` in a browser. There's nothing to install and no build step. It works with mouse or touch.
 
 `hold-the-rank.html` is the same game in a single file.
 
