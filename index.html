@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Hold the Rank</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <div class="home-inner">
+      <h1 class="title">HOLD<span>THE</span>RANK</h1>
+      <p class="sub">Deploy whole squads. Hold every lane. Don't let the horde reach the wall.</p>
+      <canvas id="homeArt" width="400" height="96"></canvas>
+      <button id="playBtn" class="btn big">Play</button>
+      <ul class="howto">
+        <li><b>1</b> Tap a squad card.</li>
+        <li><b>2</b> Tap a glowing column. The squad fills every lane.</li>
+        <li><b>3</b> Your defenders hold their tiles and fight on their own.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BATTLE -->
+  <section id="game" class="screen hidden">
+    <header id="hud">
+      <div class="hud-lvl"><span id="hudLevel">Level 1</span><b id="hudName">First Stand</b></div>
+      <div class="hud-stat hud-gold">
+        <i class="coin"></i><b id="hudGold">100</b>
+        <div class="payout"><div class="bar"><div id="payBar"></div></div><span id="hudPay">+10 in 3.0s</span></div>
+      </div>
+      <div class="hud-stat hud-base">
+        <span class="lbl">Base</span>
+        <div class="hp"><div id="baseBar"></div></div>
+        <b id="hudBase">100</b>
+      </div>
+      <div class="hud-stat hud-wave"><b id="hudWave">Wave 1/2</b><span id="hudWaveSub">Setup</span></div>
+      <button id="quitBtn" class="btn small" aria-label="Back to home">&#8962;</button>
+    </header>
+    <div id="boardWrap">
+      <canvas id="board"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="tip" class="hidden"></div>
+    </div>
+    <footer id="tray"></footer>
+
+    <div id="overlay" class="hidden">
+      <div class="panel">
+        <h2 id="ovTitle"></h2>
+        <p id="ovText"></p>
+        <div class="row" id="ovButtons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VICTORY -->
+  <section id="victory" class="screen hidden">
+    <div class="home-inner">
+      <h1 class="title small">THE RANK<span>HELD</span></h1>
+      <p class="sub">All five battles won. The wall stands, and the horde has gone home.</p>
+      <canvas id="winArt" width="400" height="96"></canvas>
+      <button id="homeBtn" class="btn big">Home</button>
+    </div>
+  </section>
+
+</div>
+<script src="js/sprites.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
