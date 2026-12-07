@@ -14,16 +14,16 @@
 
   const LEVELS = [
     {
-      name: 'First Stand', lanes: 5, cols: 2, cards: ['knight', 'archer'], setup: 18, brk: 9,
-      tip: 'Place a Knight squad in the front column (right), then Archers behind them.',
+      name: 'First Stand', lanes: 5, cols: 2, cards: ['knight', 'archer'], setup: 12, brk: 5,
+      tip: 'Put a Knight at the front of a lane and an Archer behind it. One soldier per tile.',
       waves: [
         W(S(0, [2], 'knight', 2, 11), S(6, [1, 3], 'knight', 1, 0, 2)),
         W(S(0, [0, 4], 'knight', 2, 11, 2), S(8, [1, 3], 'knight', 1, 0, 2), S(22, [2], 'knight'))
       ]
     },
     {
-      name: 'Split Pressure', lanes: 6, cols: 3, cards: ['knight', 'archer'], setup: 18, brk: 8,
-      tip: 'Enemy archers shoot from range. Keep Archers close behind your Knights.',
+      name: 'Split Pressure', lanes: 6, cols: 3, cards: ['knight', 'archer'], setup: 12, brk: 5,
+      tip: 'Enemy archers shoot from range. Knights shrug off arrows, so keep them in front.',
       waves: [
         W(S(0, [0, 1, 2], 'knight', 1, 0, 1.2), S(5, [0, 1, 2], 'archer', 1, 0, 1.2), S(14, [1], 'knight')),
         W(S(0, [3, 4, 5], 'knight', 1, 0, 1.2), S(5, [3, 4, 5], 'archer', 1, 0, 1.2), S(13, [3, 5], 'knight')),
@@ -32,8 +32,8 @@
       ]
     },
     {
-      name: 'The Spear Line', lanes: 7, toughness: 1.05, cols: 4, cards: ['knight', 'archer', 'spear'], setup: 22, brk: 8,
-      tip: 'Spearmen strike two tiles ahead — right past your own Knights.',
+      name: 'The Spear Line', lanes: 7, toughness: 1.05, cols: 4, cards: ['knight', 'archer', 'spear'], setup: 14, brk: 5,
+      tip: 'Spearmen strike two tiles ahead, right past your own Knights.',
       waves: [
         W(S(0, [2, 3, 4], 'knight', 1, 0, 1), S(5, [2, 3, 4], 'spear', 1, 0, 1), S(10, [0, 6], 'knight')),
         W(S(0, [2, 3, 4], 'knight', 2, 8, 0.8), S(4, [2, 3, 4], 'spear', 1, 0, 0.8), S(8, [1, 5], 'archer'),
@@ -43,8 +43,8 @@
       ]
     },
     {
-      name: 'Thin Line', lanes: 8, toughness: 1.12, cols: 5, cards: ['knight', 'archer', 'spear'], setup: 22, brk: 8,
-      tip: 'Attacks roll across the lanes. When part of a rank falls, rebuild the whole column fast.',
+      name: 'Thin Line', lanes: 8, toughness: 1.12, cols: 5, cards: ['knight', 'archer', 'spear'], setup: 14, brk: 5,
+      tip: 'Attacks roll across the lanes. Fill gaps fast when a soldier falls.',
       waves: [
         W(...range(0, 7).map(l => S(l * 2.5, [l], 'knight')), ...[1, 3, 5, 7].map(l => S(l * 2.5 + 4, [l], 'archer'))),
         W(S(0, [0, 1], 'knight', 1, 0, 0.6), S(3, [0, 1], 'spear', 1, 0, 0.6),
@@ -59,18 +59,21 @@
       ]
     },
     {
-      name: 'The Last Rank', lanes: 10, toughness: 1.18, startLanes: 9, cols: 6, cards: ['knight', 'archer', 'spear'], setup: 24, brk: 8,
-      openAfterWave: 1, openBreak: 12,
-      tip: 'Hold the line. Halfway through, a tenth lane will open below.',
+      name: 'The Last Rank', lanes: 10, toughness: 1.1, startLanes: 9, cols: 6, cards: ['knight', 'archer', 'spear'], setup: 20, brk: 5,
+      openAfterWave: 1, openBreak: 8,
+      tip: 'Hold the line. Halfway through, a tenth lane opens below.',
       waves: [
         W(S(0, range(0, 8), 'knight', 1, 0, 0.7), S(7, [1, 3, 5, 7], 'archer', 1, 0, 0.5), S(11, [2, 4, 6], 'spear', 1, 0, 0.5)),
         W(S(0, [0, 1, 2, 3], 'knight', 2, 7, 0.7), S(3, [0, 1, 2, 3], 'spear', 1, 0, 0.7),
           S(12, [5, 6, 7, 8], 'knight', 2, 7, 0.7), S(15, [5, 6, 7, 8], 'spear', 1, 0, 0.7), S(18, [4], 'archer', 2, 5)),
         W(S(0, [9], 'knight', 2, 6), S(2, [6, 7, 8, 9], 'knight', 1, 0, 0.6), S(6, [6, 7, 8, 9], 'spear', 1, 0, 0.6),
           S(11, range(0, 4), 'knight', 1, 0, 0.6), S(15, range(0, 4), 'archer', 1, 0, 0.6), S(18, range(0, 4), 'spear', 1, 0, 0.6)),
-        W(S(0, range(0, 9), 'knight', 3, 8), S(3, range(0, 9), 'spear', 2, 9), S(6, range(0, 9), 'archer'), S(20, [3, 4, 5, 6], 'knight'), S(24, [0, 2, 7, 9], 'spear'))
+        W(S(0, range(0, 9), 'knight', 2, 9), S(3, range(0, 9), 'spear', 2, 10), S(6, range(0, 9), 'archer'), S(20, [3, 4, 5, 6], 'knight'), S(24, [0, 2, 7, 9], 'spear'))
       ]
     }
   ];
+  // a brisker march: every wave unfolds faster
+  const PACE = 0.72;
+  LEVELS.forEach(L => L.waves.forEach(w => w.forEach(e => { e.t = +(e.t * PACE).toFixed(2); })));
   window.LEVELS = LEVELS;
 })();

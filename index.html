@@ -12,43 +12,53 @@
   <!-- HOME -->
   <section id="home" class="screen">
     <div class="home-inner">
-      <h1 class="title">HOLD<span>THE</span>RANK</h1>
-      <p class="sub">Deploy whole squads. Hold every lane. Don't let the horde reach the wall.</p>
-      <canvas id="homeArt" width="400" height="96"></canvas>
-      <button id="playBtn" class="btn big">Play</button>
-      <ul class="howto">
-        <li><b>1</b> Tap a squad card.</li>
-        <li><b>2</b> Tap a glowing column. The squad fills every lane.</li>
-        <li><b>3</b> Your defenders hold their tiles and fight on their own.</li>
+      <div class="crest">
+        <h1 class="title">Hold <em>the</em> Rank</h1>
+        <p class="sub">Hold every lane. Keep the horde from reaching the castle wall.</p>
+      </div>
+      <canvas id="homeArt" width="680" height="128"></canvas>
+      <button id="playBtn" class="btn big">To Battle</button>
+      <ul class="howto scroll">
+        <li><b>I</b> Choose a soldier card</li>
+        <li><b>II</b> Tap a tile in the blue deployment zone</li>
+        <li><b>III</b> Soldiers hold their tile and fight on their own</li>
       </ul>
     </div>
   </section>
 
   <!-- BATTLE -->
   <section id="game" class="screen hidden">
-    <header id="hud">
-      <div class="hud-lvl"><span id="hudLevel">Level 1</span><b id="hudName">First Stand</b></div>
-      <div class="hud-stat hud-gold">
+    <header id="hud" class="plank">
+      <div class="hud-lvl"><span id="hudLevel">Battle 1 of 5</span><b id="hudName">First Stand</b></div>
+      <div class="hud-stat hud-gold parch">
         <i class="coin"></i><b id="hudGold">100</b>
         <div class="payout"><div class="bar"><div id="payBar"></div></div><span id="hudPay">+10 in 3.0s</span></div>
       </div>
-      <div class="hud-stat hud-base">
-        <span class="lbl">Base</span>
+      <div class="hud-stat hud-base parch">
+        <i class="shield-ico"></i>
         <div class="hp"><div id="baseBar"></div></div>
         <b id="hudBase">100</b>
       </div>
-      <div class="hud-stat hud-wave"><b id="hudWave">Wave 1/2</b><span id="hudWaveSub">Setup</span></div>
-      <button id="quitBtn" class="btn small" aria-label="Back to home">&#8962;</button>
+      <div class="hud-stat hud-wave parch"><i class="flag-ico"></i><div><b id="hudWave">Wave 1 of 2</b><span id="hudWaveSub">Setup</span></div></div>
+      <div class="hud-btns">
+        <button id="speedBtn" class="btn icon" title="Battle speed (Space)">1×</button>
+        <button id="muteBtn" class="btn icon" title="Sound on" aria-label="Toggle sound">
+          <svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="wave" d="M11 5.5c1 .8 1 4.2 0 5M12.8 4c2 1.6 2 6.4 0 8" stroke="currentColor" stroke-width="1.4" fill="none"/><path class="x" d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <button id="quitBtn" class="btn icon" title="Back to home" aria-label="Back to home">
+          <svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 15V6h2V3h2v3h1V3h2v3h1V3h2v3h2v9h-5v-4H7v4z" fill="currentColor"/></svg>
+        </button>
+      </div>
     </header>
     <div id="boardWrap">
       <canvas id="board"></canvas>
       <div id="banner" class="hidden"></div>
       <div id="tip" class="hidden"></div>
     </div>
-    <footer id="tray"></footer>
+    <footer id="tray" class="plank"></footer>
 
     <div id="overlay" class="hidden">
-      <div class="panel">
+      <div class="panel scroll">
         <h2 id="ovTitle"></h2>
         <p id="ovText"></p>
         <div class="row" id="ovButtons"></div>
@@ -59,14 +69,17 @@
   <!-- VICTORY -->
   <section id="victory" class="screen hidden">
     <div class="home-inner">
-      <h1 class="title small">THE RANK<span>HELD</span></h1>
-      <p class="sub">All five battles won. The wall stands, and the horde has gone home.</p>
-      <canvas id="winArt" width="400" height="96"></canvas>
+      <div class="crest">
+        <h1 class="title small">The Rank <em>Held</em></h1>
+        <p class="sub">All five battles are won. The wall still stands, and the horde has fled.</p>
+      </div>
+      <canvas id="winArt" width="680" height="128"></canvas>
       <button id="homeBtn" class="btn big">Home</button>
     </div>
   </section>
 
 </div>
+<script src="js/audio.js"></script>
 <script src="js/sprites.js"></script>
 <script src="js/levels.js"></script>
 <script src="js/game.js"></script>
